@@ -1,0 +1,436 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ask Aetheris — AI Tutor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="dae7a8d41d0d480b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'telemetry-cyan': '#00E5FF',
+        'on-telemetry-cyan': '#001F24',
+        'solar-flare-amber': '#FF9F1C',
+        'on-solar-flare-amber': '#2C1700',
+        'pulsar-violet': '#9D4EDD',
+        'on-pulsar-violet': '#07000D',
+        'emerald-signal': '#10B981',
+        'on-emerald-signal': '#002113',
+        'oled-void': '#06080D',
+        'slate-navy': '#0F1622',
+        'surface': '#06080D',
+        'on-surface': '#ECF0FF',
+        'surface-container': '#0F1622',
+        'on-surface-container': '#DCE2F4',
+        'surface-container-high': '#151C28',
+        'on-surface-variant': '#A4ABBC',
+        'outline': '#404755',
+        'outline-variant': '#2A313E',
+        'primary': '#00E5FF',
+        'on-primary': '#001F24',
+        'primary-container': '#00363D',
+        'on-primary-container': '#9CF0FF',
+        'secondary': '#9D4EDD',
+        'on-secondary': '#07000D',
+        'secondary-container': '#2E004E',
+        'on-secondary-container': '#F2DAFF',
+        'tertiary': '#FF9F1C',
+        'on-tertiary': '#2C1700',
+        'tertiary-container': '#492900',
+        'on-tertiary-container': '#FFDCBC',
+        'success': '#10B981',
+        'on-success': '#002113',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+        'telemetry-pulse': '1800ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'telemetry-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'telemetry-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .orbital-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .glass-card {
+      background-color: rgba(15, 22, 34, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .cyan-glow {
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.22);
+    }
+    .night-vision-active {
+      filter: sepia(1) hue-rotate(-52deg) saturate(2.8) brightness(0.85);
+    }
+    input[type="range"].telemetry-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.12);
+      outline: none;
+    }
+    input[type="range"].telemetry-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #00E5FF;
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.65);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary/30 selection:text-on-surface">
+  <div id="app-root" class="min-h-screen w-full max-w-md mx-auto bg-surface orbital-grid relative flex flex-col justify-between">
+
+    <!-- Top Glass Header -->
+    <header class="sticky top-0 z-30 glass-card px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded-full bg-primary-container border border-primary/40 flex items-center justify-center cyan-glow">
+          <svg class="w-4 h-4 text-telemetry-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+            <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-28 12 12)"></ellipse>
+            <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(28 12 12)"></ellipse>
+          </svg>
+        </div>
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tracking-tight">Aetheris</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button id="depth-pill-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-primary/30 text-telemetry-cyan font-label text-label-sm transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">psychology</span>
+          <span id="depth-pill-label" data-design-text-token="label-sm">Depth: Student</span>
+        </button>
+
+        <button id="night-vision-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle Red Night-Vision" aria-pressed="false" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-high border border-on-surface/10 text-on-surface-variant hover:text-error hover:border-error/40 transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Conversational Canvas -->
+    <main class="flex-1 px-gutter-lg pt-gutter-lg pb-44 flex flex-col gap-gutter-lg">
+
+      <!-- User Prompt Bubble -->
+      <div class="flex justify-end">
+        <div class="max-w-[85%] rounded-xl rounded-br-sm bg-primary-container/80 border border-primary/25 px-gutter-lg py-gutter-md">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary-container text-pretty">
+            How does gravitational lensing let us see behind galaxies?
+          </p>
+        </div>
+      </div>
+
+      <!-- Rich Generative UI AI Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl glass-card p-gutter-lg flex flex-col gap-gutter-md">
+        <!-- Top Metadata Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-emerald-signal/15 border border-emerald-signal/30 text-emerald-signal font-mono text-mono-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
+            <span data-design-text-token="mono-sm">JWST / NASA Telemetry</span>
+          </span>
+
+          <!-- Segmented Cognitive Switcher -->
+          <div role="tablist" aria-label="Explanation depth" class="inline-flex items-center p-0.5 rounded-full bg-oled-void border border-on-surface/10">
+            <button type="button" role="tab" aria-selected="false" data-depth="analogy" class="depth-tab px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm text-on-surface-variant transition-colors duration-state-change">Analogy</button>
+            <button type="button" role="tab" aria-selected="true" data-depth="student" class="depth-tab px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm bg-primary text-on-primary transition-colors duration-state-change">Student</button>
+            <button type="button" role="tab" aria-selected="false" data-depth="astrophysics" class="depth-tab px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm text-on-surface-variant transition-colors duration-state-change">Astrophysics</button>
+          </div>
+        </div>
+
+        <!-- Crisp 2-line Core Summary -->
+        <p id="ai-summary-text" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+          Massive galaxy clusters warp spacetime around them, bending and magnifying light from distant galaxies hidden behind them like a cosmic lens.
+        </p>
+
+        <!-- Embedded Interactive Mini-Simulation Widget -->
+        <div class="rounded-md bg-oled-void border border-on-surface/10 p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Spacetime Curvature Simulation</span>
+            <span id="magnification-readout" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-telemetry-cyan tabular-nums">MAG: 14.2x</span>
+          </div>
+
+          <!-- Interactive Lensing Canvas -->
+          <div class="relative w-full h-36 rounded-DEFAULT overflow-hidden bg-surface">
+            <canvas id="lensing-canvas" width="326" height="144" class="w-full h-full block"></canvas>
+            <div class="absolute bottom-2 left-2.5 flex items-center gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-solar-flare-amber">Source z=9.4</span>
+              <span class="text-on-surface-variant">•</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-secondary-container">SMACS 0723</span>
+            </div>
+          </div>
+
+          <!-- Interactive Mass Slider -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <label for="mass-slider" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">
+                Cluster Mass (10¹⁴ M☉)
+              </label>
+              <span id="mass-value" data-design-text-token="mono-md" class="font-mono text-mono-md text-telemetry-cyan tabular-nums">8.4 × 10¹⁴ M☉</span>
+            </div>
+            <input id="mass-slider" type="range" min="2.0" max="16.0" step="0.2" value="8.4" class="telemetry-slider w-full">
+          </div>
+        </div>
+      </article>
+
+      <!-- Horizontal Row of Predictive Follow-up Chips -->
+      <div class="flex items-center gap-gutter-sm overflow-x-auto pb-1 no-scrollbar">
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="followup-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full glass-card text-on-surface font-label text-label-lg hover:border-primary/50 hover:text-telemetry-cyan transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Einstein Rings?</span>
+        </button>
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="followup-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full glass-card text-on-surface font-label text-label-lg hover:border-primary/50 hover:text-telemetry-cyan transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Dark Matter Link?</span>
+        </button>
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="followup-chip shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full glass-card text-on-surface font-label text-label-lg hover:border-primary/50 hover:text-telemetry-cyan transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Test My Understanding</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Bottom Floating Capsule + 4-Item Navigation Bar -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 px-gutter-lg pb-gutter-md pt-gutter-sm bg-gradient-to-t from-oled-void via-oled-void/95 to-transparent flex flex-col gap-gutter-sm">
+
+      <!-- Floating Multimodal Input Capsule -->
+      <div class="glass-card rounded-full px-gutter-md py-gutter-xs flex items-center gap-gutter-sm">
+        <button type="button" aria-label="Attach image or spectrum" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">attach_file</span>
+        </button>
+        <input type="text" placeholder="Ask Aetheris anything..." class="flex-1 bg-transparent border-0 p-0 text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+        <button id="voice-barge-btn" type="button" aria-label="Voice barge-in" class="h-9 px-gutter-md rounded-full bg-telemetry-cyan text-on-telemetry-cyan cyan-glow flex items-center justify-center gap-1 font-label text-label-sm transition-transform active:scale-95">
+          <span class="w-0.5 h-2.5 bg-on-telemetry-cyan rounded-full"></span>
+          <span class="w-0.5 h-4 bg-on-telemetry-cyan rounded-full"></span>
+          <span class="w-0.5 h-3 bg-on-telemetry-cyan rounded-full"></span>
+          <span class="w-0.5 h-4 bg-on-telemetry-cyan rounded-full"></span>
+          <span class="w-0.5 h-2 bg-on-telemetry-cyan rounded-full"></span>
+        </button>
+      </div>
+
+      <!-- Shared 4-Item Navigation Bar -->
+      <nav aria-label="Primary navigation" class="glass-card rounded-xl px-gutter-sm py-gutter-xs grid grid-cols-4 items-center">
+        <a href="../ask-aetheris/AskAetheris.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-gutter-xs rounded-md bg-primary-container/60 text-telemetry-cyan">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Chat</span>
+        </a>
+        <a href="../spectralens/SpectraLens.html" class="flex flex-col items-center justify-center gap-0.5 py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lens_blur</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">SpectraLens</span>
+        </a>
+        <a href="../mission-control/MissionControl.html" class="flex flex-col items-center justify-center gap-0.5 py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">rocket_launch</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Missions</span>
+        </a>
+        <a href="../knowledge-graph/KnowledgeGraph.html" class="flex flex-col items-center justify-center gap-0.5 py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">hub</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Graph</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const summaries = {
+        analogy: "Think of a heavy bowling ball on a trampoline: it dips the fabric so marbles rolling nearby curve around it—focusing distant starlight into bright arcs.",
+        student: "Massive galaxy clusters warp spacetime around them, bending and magnifying light from distant galaxies hidden behind them like a cosmic lens.",
+        astrophysics: "According to General Relativity, a cluster's gravitational potential deflects null geodesics by θ = 4GM/(c²b), producing sheared Einstein arcs and flux magnification."
+      };
+
+      const depthLabels = {
+        analogy: "Depth: Analogy",
+        student: "Depth: Student",
+        astrophysics: "Depth: Astrophysics"
+      };
+
+      const summaryEl = document.getElementById("ai-summary-text");
+      const pillLabel = document.getElementById("depth-pill-label");
+      const tabs = document.querySelectorAll(".depth-tab");
+      const depthOrder = ["analogy", "student", "astrophysics"];
+      let currentDepth = "student";
+
+      function setDepth(depth) {
+        currentDepth = depth;
+        summaryEl.textContent = summaries[depth];
+        pillLabel.textContent = depthLabels[depth];
+        tabs.forEach((tab) => {
+          const active = tab.dataset.depth === depth;
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+          tab.className = active
+            ? "depth-tab px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm bg-primary text-on-primary transition-colors duration-state-change"
+            : "depth-tab px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm text-on-surface-variant transition-colors duration-state-change";
+        });
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => setDepth(tab.dataset.depth));
+      });
+
+      document.getElementById("depth-pill-btn").addEventListener("click", () => {
+        const nextIdx = (depthOrder.indexOf(currentDepth) + 1) % depthOrder.length;
+        setDepth(depthOrder[nextIdx]);
+      });
+
+      const nvBtn = document.getElementById("night-vision-btn");
+      const appRoot = document.getElementById("app-root");
+      nvBtn.addEventListener("click", () => {
+        const isOn = nvBtn.getAttribute("aria-pressed") === "true";
+        nvBtn.setAttribute("aria-pressed", String(!isOn));
+        appRoot.classList.toggle("night-vision-active", !isOn);
+      });
+
+      // Gravitational Lensing Canvas Simulation
+      const canvas = document.getElementById("lensing-canvas");
+      const ctx = canvas.getContext("2d");
+      const slider = document.getElementById("mass-slider");
+      const massValue = document.getElementById("mass-value");
+      const magReadout = document.getElementById("magnification-readout");
+
+      function drawLensing(mass) {
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        // Subtle starfield
+        const stars = [
+          [24, 22], [58, 98], [92, 18], [130, 122], [210, 20],
+          [265, 34], [298, 92], [244, 118], [42, 64], [285, 58]
+        ];
+        ctx.fillStyle = "rgba(236, 240, 255, 0.35)";
+        stars.forEach(([x, y]) => {
+          ctx.beginPath();
+          ctx.arc(x, y, 1, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        const cx = w * 0.52;
+        const cy = h * 0.5;
+        const bendFactor = (mass - 2.0) / 14.0; // 0 to 1
+        const deflection = 10 + bendFactor * 34;
+
+        // Light rays from distant source (left) to observer (right)
+        const offsets = [-36, -22, -10, 10, 22, 36];
+        offsets.forEach((off) => {
+          ctx.beginPath();
+          ctx.moveTo(28, cy + off * 0.25);
+          const ctrlY = cy + off + (off > 0 ? deflection * 0.45 : -deflection * 0.45);
+          ctx.quadraticCurveTo(cx, ctrlY, w - 18, cy + off * 0.35);
+          ctx.strokeStyle = "rgba(0, 229, 255, 0.72)";
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+        });
+
+        // Einstein ring arc around cluster
+        ctx.beginPath();
+        ctx.arc(cx, cy, 22 + bendFactor * 12, -Math.PI * 0.42, Math.PI * 0.42);
+        ctx.strokeStyle = "rgba(157, 78, 221, 0.85)";
+        ctx.lineWidth = 2.4;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, 22 + bendFactor * 12, Math.PI * 0.58, Math.PI * 1.42);
+        ctx.strokeStyle = "rgba(157, 78, 221, 0.55)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Central Galaxy Cluster Glow
+        const grad = ctx.createRadialGradient(cx, cy, 2, cx, cy, 18 + bendFactor * 8);
+        grad.addColorStop(0, "#FF9F1C");
+        grad.addColorStop(0.5, "rgba(255, 159, 28, 0.35)");
+        grad.addColorStop(1, "rgba(255, 159, 28, 0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 18 + bendFactor * 8, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Distant Source Galaxy (left)
+        ctx.fillStyle = "#00E5FF";
+        ctx.beginPath();
+        ctx.arc(28, cy, 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      slider.addEventListener("input", (e) => {
+        const val = parseFloat(e.target.value);
+        massValue.textContent = `${val.toFixed(1)} × 10¹⁴ M☉`;
+        const mag = (4.2 + val * 1.19).toFixed(1);
+        magReadout.textContent = `MAG: ${mag}x`;
+        drawLensing(val);
+      });
+
+      drawLensing(8.4);
+    })();
+  </script>
+
+
+</body></html>

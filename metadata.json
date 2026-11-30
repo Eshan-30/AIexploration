@@ -1,0 +1,6 @@
+{
+  "name": "Aetheris",
+  "description": "Astrophysics AI tutor, spectral wavelength analyzer, mission control telemetry, cosmos knowledge graph, and AR sky co-pilot.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

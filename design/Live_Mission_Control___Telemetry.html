@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Mission Control &amp; Telemetry</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="dae7a8d41d0d480b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'telemetry-cyan': '#00E5FF',
+        'on-telemetry-cyan': '#001F24',
+        'solar-flare-amber': '#FF9F1C',
+        'on-solar-flare-amber': '#2C1700',
+        'pulsar-violet': '#9D4EDD',
+        'on-pulsar-violet': '#07000D',
+        'emerald-signal': '#10B981',
+        'on-emerald-signal': '#002113',
+        'oled-void': '#06080D',
+        'slate-navy': '#0F1622',
+        'surface': '#06080D',
+        'on-surface': '#ECF0FF',
+        'surface-container': '#0F1622',
+        'on-surface-container': '#DCE2F4',
+        'surface-container-high': '#151C28',
+        'on-surface-variant': '#A4ABBC',
+        'outline': '#404755',
+        'outline-variant': '#2A313E',
+        'primary': '#00E5FF',
+        'on-primary': '#001F24',
+        'primary-container': '#00363D',
+        'on-primary-container': '#9CF0FF',
+        'secondary': '#9D4EDD',
+        'on-secondary': '#07000D',
+        'secondary-container': '#2E004E',
+        'on-secondary-container': '#F2DAFF',
+        'tertiary': '#FF9F1C',
+        'on-tertiary': '#2C1700',
+        'tertiary-container': '#492900',
+        'on-tertiary-container': '#FFDCBC',
+        'success': '#10B981',
+        'on-success': '#002113',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+        'telemetry-pulse': '1800ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'telemetry-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'telemetry-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .orbital-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .glass-card {
+      background-color: rgba(15, 22, 34, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .cyan-glow {
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.22);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-surface orbital-grid relative flex flex-col justify-between">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 glass-card px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-2 h-2 rounded-full bg-emerald-signal"></span>
+        <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Mission Control</h1>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">UTC 09:00:14</span>
+        <a href="../ar-sky-copilot/ARSkyCoPilot.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-container border border-primary/30 text-telemetry-cyan font-label text-label-sm">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">center_focus_strong</span>
+          <span data-design-text-token="label-sm">AR Sky</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Mission Hub Content -->
+    <main class="flex-1 px-gutter-lg pt-gutter-lg pb-28 flex flex-col gap-gutter-lg">
+
+      <!-- Hero Live Card -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl glass-card p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-emerald-signal">VERIFIED TELEMETRY • LIVE</span>
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface text-balance">
+              ISRO Gaganyaan &amp; Artemis II Tracker
+            </h2>
+          </div>
+          <span id="hero-countdown" data-design-text-token="mono-md" class="font-mono text-mono-md text-solar-flare-amber tabular-nums shrink-0">
+            T-04:12:09
+          </span>
+        </header>
+
+        <!-- 3D Trajectory Arc Visualization -->
+        <div class="relative w-full h-36 rounded-md bg-oled-void border border-on-surface/10 overflow-hidden p-gutter-md flex flex-col justify-between">
+          <svg class="w-full h-24" viewBox="0 0 320 100" fill="none" aria-hidden="true">
+            <!-- Orbital grid rings -->
+            <ellipse cx="52" cy="82" rx="44" ry="18" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3"></ellipse>
+            <!-- Earth Sphere -->
+            <circle cx="52" cy="82" r="22" fill="#00363D" stroke="#00E5FF" stroke-width="1.5"></circle>
+            <!-- Moon Sphere -->
+            <circle cx="276" cy="28" r="11" fill="#151C28" stroke="rgba(236,240,255,0.4)" stroke-width="1.2"></circle>
+            <!-- Gaganyaan LEO Arc -->
+            <path d="M 32 68 Q 74 28 118 62" stroke="#10B981" stroke-width="2" stroke-dasharray="4 3"></path>
+            <circle cx="88" cy="46" r="4" fill="#10B981"></circle>
+            <!-- Artemis II Trans-Lunar Trajectory Arc -->
+            <path d="M 70 72 C 130 14, 215 10, 265 26" stroke="#00E5FF" stroke-width="2.2"></path>
+            <circle cx="192" cy="22" r="4.5" fill="#00E5FF"></circle>
+            <circle cx="192" cy="22" r="9" fill="rgba(0,229,255,0.2)"></circle>
+          </svg>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-telemetry-cyan tabular-nums">ALT: 408 km | VEL: 7.66 km/s</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">INC: 51.6°</span>
+          </div>
+        </div>
+
+        <!-- Inline AI Briefing Box (Hidden until toggled) -->
+        <div id="briefing-box" class="hidden rounded-md bg-primary-container/40 border border-primary/30 p-gutter-md">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+            Gaganyaan G1 orbital module holds nominal 408 km LEO inclination; Artemis II Orion service module is 64% through trans-lunar injection burn checkouts.
+          </p>
+        </div>
+
+        <footer class="flex flex-col gap-gutter-sm">
+          <button id="briefing-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg cyan-glow transition-transform active:scale-95 whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg">Generate 30-Sec Briefing</span>
+          </button>
+        </footer>
+      </article>
+
+      <!-- Horizontal Launch Manifest Strip -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Launch Manifest</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">4 ACTIVE</span>
+        </div>
+
+        <div class="flex items-stretch gap-gutter-md overflow-x-auto pb-1 no-scrollbar">
+          <div class="shrink-0 w-44 rounded-xl glass-card p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-full bg-emerald-signal/15 text-emerald-signal">ISRO</span>
+              <span class="w-2 h-2 rounded-full bg-solar-flare-amber"></span>
+            </div>
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Gaganyaan G1</p>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-solar-flare-amber tabular-nums">T-Minus 04:12:09</span>
+          </div>
+
+          <div class="shrink-0 w-44 rounded-xl glass-card p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-full bg-primary-container text-telemetry-cyan">NASA</span>
+              <span class="w-2 h-2 rounded-full bg-emerald-signal"></span>
+            </div>
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Artemis II</p>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-emerald-signal tabular-nums">IN FLIGHT • L+14h</span>
+          </div>
+
+          <div class="shrink-0 w-44 rounded-xl glass-card p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-full bg-surface-container-high text-on-surface">SpaceX</span>
+              <span class="w-2 h-2 rounded-full bg-solar-flare-amber"></span>
+            </div>
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Starship IFT-9</p>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-solar-flare-amber tabular-nums">T-Minus 18:45:00</span>
+          </div>
+
+          <div class="shrink-0 w-44 rounded-xl glass-card p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container">ESA</span>
+              <span class="w-2 h-2 rounded-full bg-emerald-signal"></span>
+            </div>
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Ariane 64</p>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">WINDOW +2D</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2x2 Bento Grid of Interactive Explorers -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Interactive Explorers</h2>
+
+        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+          <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full rounded-xl glass-card p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-primary/40 transition-colors cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-headline-md text-telemetry-cyan" aria-hidden="true">public</span>
+              <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">arrow_outward</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Solar System 3D</h3>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Live Ephemeris</p>
+            </div>
+          </div>
+
+          <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full rounded-xl glass-card p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-pulsar-violet/40 transition-colors cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-headline-md text-pulsar-violet" aria-hidden="true">explore</span>
+              <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">arrow_outward</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Exoplanet Catalog</h3>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">5,742 Confirmed</p>
+            </div>
+          </div>
+
+          <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full rounded-xl glass-card p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-solar-flare-amber/40 transition-colors cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-headline-md text-solar-flare-amber" aria-hidden="true">blur_circular</span>
+              <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">arrow_outward</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Black Hole Sandbox</h3>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Kerr Metric Sim</p>
+            </div>
+          </div>
+
+          <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full rounded-xl glass-card p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-emerald-signal/40 transition-colors cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-headline-md text-emerald-signal" aria-hidden="true">satellite_alt</span>
+              <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">arrow_outward</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Satellite Pass Alerts</h3>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-emerald-signal">ISS in 18 min</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared 4-Item Navigation Bar -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 px-gutter-lg pb-gutter-md pt-gutter-sm bg-gradient-to-t from-oled-void via-oled-void/95 to-transparent">
+      <nav aria-label="Primary navigation" class="glass-card rounded-xl px-gutter-sm py-gutter-xs grid grid-cols-4 items-center">
+        <a href="../ask-aetheris/AskAetheris.html" class="flex flex-col items-center justify-center gap-0.5 py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Chat</span>
+        </a>
+        <a href="../spectralens/SpectraLens.html" class="flex flex-col items-center justify-center gap-0.5 py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lens_blur</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">SpectraLens</span>
+        </a>
+        <a href="../mission-control/MissionControl.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-gutter-xs rounded-md bg-primary-container/60 text-telemetry-cyan">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">rocket_launch</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Missions</span>
+        </a>
+        <a href="../knowledge-graph/KnowledgeGraph.html" class="flex flex-col items-center justify-center gap-0.5 py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">hub</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Graph</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const briefingBtn = document.getElementById("briefing-btn");
+      const briefingBox = document.getElementById("briefing-box");
+      briefingBtn.addEventListener("click", () => {
+        briefingBox.classList.toggle("hidden");
+      });
+
+      const countdownEl = document.getElementById("hero-countdown");
+      let totalSeconds = 4 * 3600 + 12 * 60 + 9;
+      setInterval(() => {
+        if (totalSeconds > 0) totalSeconds -= 1;
+        const hrs = String(Math.floor(totalSeconds / 3600)).padStart(2, "0");
+        const mins = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
+        const secs = String(totalSeconds % 60).padStart(2, "0");
+        countdownEl.textContent = `T-${hrs}:${mins}:${secs}`;
+      }, 1000);
+    })();
+  </script>
+
+
+</body></html>

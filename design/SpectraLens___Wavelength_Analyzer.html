@@ -1,0 +1,316 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpectraLens — Wavelength Analyzer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="dae7a8d41d0d480b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'telemetry-cyan': '#00E5FF',
+        'on-telemetry-cyan': '#001F24',
+        'solar-flare-amber': '#FF9F1C',
+        'on-solar-flare-amber': '#2C1700',
+        'pulsar-violet': '#9D4EDD',
+        'on-pulsar-violet': '#07000D',
+        'emerald-signal': '#10B981',
+        'on-emerald-signal': '#002113',
+        'oled-void': '#06080D',
+        'slate-navy': '#0F1622',
+        'surface': '#06080D',
+        'on-surface': '#ECF0FF',
+        'surface-container': '#0F1622',
+        'on-surface-container': '#DCE2F4',
+        'surface-container-high': '#151C28',
+        'on-surface-variant': '#A4ABBC',
+        'outline': '#404755',
+        'outline-variant': '#2A313E',
+        'primary': '#00E5FF',
+        'on-primary': '#001F24',
+        'primary-container': '#00363D',
+        'on-primary-container': '#9CF0FF',
+        'secondary': '#9D4EDD',
+        'on-secondary': '#07000D',
+        'secondary-container': '#2E004E',
+        'on-secondary-container': '#F2DAFF',
+        'tertiary': '#FF9F1C',
+        'on-tertiary': '#2C1700',
+        'tertiary-container': '#492900',
+        'on-tertiary-container': '#FFDCBC',
+        'success': '#10B981',
+        'on-success': '#002113',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+        'telemetry-pulse': '1800ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'telemetry-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'telemetry-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .glass-card {
+      background-color: rgba(15, 22, 34, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+    .violet-glow {
+      box-shadow: 0 0 18px rgba(157, 78, 221, 0.55);
+    }
+    @keyframes hotspot-pulse {
+      0%, 100% { transform: scale(1); opacity: 0.75; }
+      50% { transform: scale(1.65); opacity: 0; }
+    }
+    .hotspot-ring {
+      animation: hotspot-pulse 2.2s ease-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-surface relative overflow-hidden flex flex-col justify-between">
+
+    <!-- Full-Bleed Split-Screen Nebula Comparison Canvas -->
+    <div id="split-stage" class="relative w-full min-h-screen select-none">
+      <!-- Right Layer: Infrared (JWST) -->
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDn_vVYwoD9-Wpo4FVtDDcDS5YpOn2XGQmqpVTlmXi-nun0KNk8uhaWHBYE6fpxk_GDu9rX8Z46ji6WVtwff6yMjA6-nkSeMp_p5ji4kKfLSWbeWEZ9tNvxfGgG2uQZ7RXh3SQqfaVR3fQpLEr64ELL5FNeBVGnNxgSzZLCyZvQRPFnhRgQv1RUr3hltRJu4-QjyOe99oFOKctEttlmA7bsD7fPzLvQ6JZ80DtCDe5z0mXtqk0oNKZ_tCkjXXAD" alt="Carina Nebula in Infrared light captured by JWST" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="74e9dcf102228078===../../images/carina_jwst_infrared.jpg">
+
+      <!-- Left Layer: Visible (Hubble) clipped by slider -->
+      <div id="hubble-clip" class="absolute inset-0 overflow-hidden" style="clip-path: inset(0 48% 0 0);">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCrard-hI2w6iQUYDXcKQ-owJ8PGzXiWJlMxuhMs13r4bSH3LCEK7sl5XmZUWhGhHVtfO-z5cR-MSauqGqUp2yhETJf5NoHgcv8R75dDRdG8tyvJo_KPUv3qdRk_wgOe6fahv62JHUxgI0iZz-Z9p2kD7FHNJ12Jjtq5iUZUdRDUgXQZqt1RzsT6UT4qEGiJMQwce1AUz7Cb8G_lIzazTnxRmv_Jyg79iC9fpuJlu7zhp2VxgFlRV_EOeZ3Lu-nWg" alt="Carina Nebula in Visible light captured by Hubble" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="33b09e8673f6e26b===../../images/carina_hubble_visible.jpg">
+      </div>
+
+      <!-- Subtle Top Vignette for HUD legibility -->
+      <div class="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-oled-void/80 to-transparent pointer-events-none"></div>
+
+      <!-- Top Wavelength Labels -->
+      <header class="relative z-20 px-gutter-lg pt-gutter-lg flex items-center justify-between gap-gutter-sm">
+        <div class="glass-card rounded-full px-gutter-md py-gutter-xs flex items-center gap-gutter-xs">
+          <span class="w-2 h-2 rounded-full bg-telemetry-cyan"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Visible (Hubble)</span>
+        </div>
+
+        <div class="glass-card rounded-full px-gutter-md py-gutter-xs flex items-center gap-gutter-xs border-pulsar-violet/40">
+          <span class="w-2 h-2 rounded-full bg-pulsar-violet"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Infrared (JWST)</span>
+        </div>
+      </header>
+
+      <!-- Vertical Comparison Divider & Handle -->
+      <div id="split-divider" class="absolute inset-y-0 z-10 w-0.5 bg-on-surface/80 pointer-events-none" style="left: 52%;">
+        <div class="absolute top-[34%] -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full glass-card border border-on-surface/30 flex items-center justify-center text-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">compare_arrows</span>
+        </div>
+      </div>
+
+      <!-- Invisible Range Input for Smooth Dragging -->
+      <input id="split-range" type="range" min="10" max="90" value="52" aria-label="Compare Visible Hubble and Infrared JWST wavelengths" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-10">
+
+      <!-- 3 Glowing Pulsar Violet Hotspot Pins -->
+      <button type="button" data-hotspot="disk" aria-label="Inspect Protoplanetary Disk" class="hotspot-btn absolute z-20 flex items-center gap-gutter-xs" style="top: 24%; left: 60%;">
+        <span class="relative flex items-center justify-center w-5 h-5">
+          <span class="hotspot-ring absolute inset-0 rounded-full bg-pulsar-violet"></span>
+          <span class="w-3.5 h-3.5 rounded-full bg-pulsar-violet border-2 border-on-surface violet-glow"></span>
+        </span>
+        <span data-design-text-token="label-sm" class="glass-card rounded-full px-gutter-sm py-0.5 font-label text-label-sm text-on-surface whitespace-nowrap border-pulsar-violet/50">
+          Protoplanetary Disk
+        </span>
+      </button>
+
+      <button type="button" data-hotspot="pillar" aria-label="Inspect Ionized Hydrogen Pillar" class="hotspot-btn absolute z-20 flex items-center gap-gutter-xs" style="top: 39%; left: 16%;">
+        <span class="relative flex items-center justify-center w-5 h-5">
+          <span class="hotspot-ring absolute inset-0 rounded-full bg-pulsar-violet"></span>
+          <span class="w-3.5 h-3.5 rounded-full bg-pulsar-violet border-2 border-on-surface violet-glow"></span>
+        </span>
+        <span data-design-text-token="label-sm" class="glass-card rounded-full px-gutter-sm py-0.5 font-label text-label-sm text-on-surface whitespace-nowrap border-pulsar-violet/50">
+          Ionized Hydrogen Pillar
+        </span>
+      </button>
+
+      <button type="button" data-hotspot="protostar" aria-label="Inspect Newborn Protostar" class="hotspot-btn absolute z-20 flex items-center gap-gutter-xs" style="top: 48%; left: 56%;">
+        <span class="relative flex items-center justify-center w-5 h-5">
+          <span class="hotspot-ring absolute inset-0 rounded-full bg-pulsar-violet"></span>
+          <span class="w-3.5 h-3.5 rounded-full bg-pulsar-violet border-2 border-on-surface violet-glow"></span>
+        </span>
+        <span data-design-text-token="label-sm" class="glass-card rounded-full px-gutter-sm py-0.5 font-label text-label-sm text-on-surface whitespace-nowrap border-pulsar-violet/50">
+          Newborn Protostar
+        </span>
+      </button>
+    </div>
+
+    <!-- Bottom Frosted Glass Drawer + Navigation Bar -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 px-gutter-lg pb-gutter-md flex flex-col gap-gutter-sm">
+
+      <!-- Frosted Glass AI Spectral Breakdown Drawer -->
+      <section class="glass-card rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="w-2 h-2 rounded-full bg-pulsar-violet"></span>
+              <span id="hotspot-tag" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-secondary-container">NIRCam 4.44 µm • Carina NGC 3324</span>
+            </div>
+            <h1 id="hotspot-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+              Protoplanetary Disk
+            </h1>
+          </div>
+
+          <button id="narration-btn" type="button" aria-label="Play AI audio narration" class="shrink-0 w-10 h-10 rounded-full bg-pulsar-violet text-on-pulsar-violet flex items-center justify-center violet-glow transition-transform active:scale-95">
+            <span id="narration-icon" class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+          </button>
+        </div>
+
+        <p id="hotspot-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-container text-pretty">
+          JWST&#39;s near-infrared optics pierce dense cosmic dust, revealing a newborn star surrounded by swirling silicate gas and planet-forming debris.
+        </p>
+
+        <!-- Contextual Input Box -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-oled-void/80 border border-on-surface/10 focus-within:border-pulsar-violet/60">
+          <span class="material-symbols-outlined text-title-md text-on-secondary-container" aria-hidden="true">auto_awesome</span>
+          <input type="text" placeholder="Ask about this region..." class="w-full bg-transparent border-0 p-0 text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+        </label>
+      </section>
+
+      <!-- Shared 4-Item Navigation Bar -->
+      <nav aria-label="Primary navigation" class="glass-card rounded-xl px-gutter-sm py-gutter-xs grid grid-cols-4 items-center">
+        <a href="../ask-aetheris/AskAetheris.html" class="flex flex-col items-center justify-center gap-0.5 py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Chat</span>
+        </a>
+        <a href="../spectralens/SpectraLens.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-gutter-xs rounded-md bg-secondary-container text-on-secondary-container">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">lens_blur</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">SpectraLens</span>
+        </a>
+        <a href="../mission-control/MissionControl.html" class="flex flex-col items-center justify-center gap-0.5 py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">rocket_launch</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Missions</span>
+        </a>
+        <a href="../knowledge-graph/KnowledgeGraph.html" class="flex flex-col items-center justify-center gap-0.5 py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">hub</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Graph</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const splitRange = document.getElementById("split-range");
+      const hubbleClip = document.getElementById("hubble-clip");
+      const splitDivider = document.getElementById("split-divider");
+
+      splitRange.addEventListener("input", (e) => {
+        const pct = Number(e.target.value);
+        hubbleClip.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+        splitDivider.style.left = `${pct}%`;
+      });
+
+      const hotspotData = {
+        disk: {
+          tag: "NIRCam 4.44 µm • Carina NGC 3324",
+          title: "Protoplanetary Disk",
+          desc: "JWST's near-infrared optics pierce dense cosmic dust, revealing a newborn star surrounded by swirling silicate gas and planet-forming debris."
+        },
+        pillar: {
+          tag: "F656N H-Alpha • Ionization Front",
+          title: "Ionized Hydrogen Pillar",
+          desc: "Intense ultraviolet radiation from nearby O-type stars erodes this 7-light-year molecular wall, sculpting glowing ionized ridges."
+        },
+        protostar: {
+          tag: "MIRI 7.7 µm • Bipolar Outflow",
+          title: "Newborn Protostar",
+          desc: "Twin supersonic jets of molecular hydrogen erupt from a deeply embedded protostar, invisible in Hubble's optical spectrum."
+        }
+      };
+
+      const tagEl = document.getElementById("hotspot-tag");
+      const titleEl = document.getElementById("hotspot-title");
+      const descEl = document.getElementById("hotspot-desc");
+
+      document.querySelectorAll(".hotspot-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = hotspotData[btn.dataset.hotspot];
+          if (!item) return;
+          tagEl.textContent = item.tag;
+          titleEl.textContent = item.title;
+          descEl.textContent = item.desc;
+        });
+      });
+
+      const narrBtn = document.getElementById("narration-btn");
+      const narrIcon = document.getElementById("narration-icon");
+      let playing = false;
+      narrBtn.addEventListener("click", () => {
+        playing = !playing;
+        narrIcon.textContent = playing ? "pause" : "play_arrow";
+      });
+    })();
+  </script>
+
+
+</body></html>
